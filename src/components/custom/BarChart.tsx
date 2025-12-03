@@ -25,12 +25,15 @@ const chartConfig = {
 const BarChartComponent = ({ isMobile }: { isMobile: boolean }) => {
   const { TotalSales: chartData } = useData();
 
-  const transformedData = chartData
-    .map((d) => ({
-      ...d,
-      totalSale: Number(d.totalSale),
-    }))
-    .filter((_, i) => i % (isMobile ? 10 : 15) === 0);
+  const transformedData =
+    chartData.length > 50
+      ? chartData
+          .map((d) => ({
+            ...d,
+            totalSale: Number(d.totalSale),
+          }))
+          .filter((_, i) => i % (isMobile ? 10 : 15) === 0)
+      : chartData;
 
   return (
     <div className="border-none shadow-none">
@@ -66,7 +69,7 @@ const BarChartComponent = ({ isMobile }: { isMobile: boolean }) => {
               content={
                 <ChartTooltipContent
                   className="w-[150px]"
-                  nameKey="views"
+                  nameKey="day"
                   labelFormatter={(value) => {
                     return new Date(value).toLocaleDateString("en-US", {
                       month: "short",
